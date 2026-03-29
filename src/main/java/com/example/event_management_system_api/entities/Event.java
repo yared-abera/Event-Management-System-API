@@ -11,7 +11,6 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-
 public class Event {
 
     @Id
@@ -32,7 +31,6 @@ public class Event {
 
     private LocalDateTime createdAt;
 
-
     @ManyToOne
     @JoinColumn(name = "organizer_id")
     private Organizer organizer;
@@ -40,7 +38,8 @@ public class Event {
     @ManyToMany(mappedBy = "events")
     private List<Attendee> attendees = new ArrayList<>();
 
-
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Ticket> tickets = new ArrayList<>();
 
 
 }

@@ -21,11 +21,10 @@ import java.util.stream.Collectors;
 public class OrganizerService {
 
     private final OrganizerRepository organizerRepository;
-    private final EventRepository eventRepository;
 
-
-    // CREATE
+    // CREATE The Organizer
     public OrganizerResponseDTO create(OrganizerRequestDTO dto) {
+
         return mapToResponse(save(dto));
     }
 
@@ -47,7 +46,7 @@ public class OrganizerService {
         );
     }
 
-    //  UPDATE
+    // UPDATE The Organizer
     public OrganizerResponseDTO update(Long id, OrganizerRequestDTO dto) {
 
         Organizer organizer = organizerRepository.findById(id)
@@ -62,6 +61,11 @@ public class OrganizerService {
         return mapToResponse(organizerRepository.save(organizer));
     }
 
+//    Delete the organizer
+    public void delete(Long id){
+        organizerRepository.deleteById(id);
+    }
+
     // SAVE (internal)
     public Organizer save(OrganizerRequestDTO dto) {
 
@@ -71,7 +75,6 @@ public class OrganizerService {
         organizer.setPhone(dto.phone());
         organizer.setCompanyName(dto.companyName());
         organizer.setCreatedAt(LocalDateTime.now());
-
 
         return organizerRepository.save(organizer);
     }
