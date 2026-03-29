@@ -4,16 +4,18 @@ GET https://examples.http-client.intellij.net/get
 
 ###
 POST http://localhost:8080/api/organizers
+Authorization: Basic attendee A@123
 Content-Type: Application/Json
 
-
 {
- "name":"yada",
-  "email": "yada@gmail.com",
-  "phone": "0953764",
-  "companyName": "Metek"
+ "name":"nise",
+  "email": "deni@gmail.com",
+  "phone": "09675364",
+  "companyName": "OSTA"
 
 }
 
 ###
-PUT  http://localhost:8080/api/organizers
+GET  http://localhost:8080/api/organizers
+Authorization: Basic admin admin
+
