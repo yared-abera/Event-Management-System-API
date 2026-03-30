@@ -17,12 +17,7 @@ public class EventController {
     // CREATE EVENT (Organizer only)
     @PostMapping
     public EventResponseDTO create(
-            @RequestBody EventRequestDTO dto,
-            @RequestHeader("ROLE") String role
-    ) {
-        if (!"ORGANIZER".equals(role)) {
-            throw new RuntimeException("Only organizers can create events");
-        }
+            @RequestBody EventRequestDTO dto) {
 
         return eventService.create(dto);
     }

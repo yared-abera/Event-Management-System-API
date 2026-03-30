@@ -19,3 +19,21 @@ Content-Type: Application/Json
 GET  http://localhost:8080/api/organizers
 Authorization: Basic admin admin
 
+
+###
+POST http://localhost:8080/api/events
+Authorization: Basic  organizer O@123
+Content-Type: Application/Json
+
+{
+  "title": "Tech Conference",
+  "description": "Spring Boot Event",
+  "location": "Addis Ababa",
+  "startDate": "2026-04-10T10:00:00",
+  "endDate": "2026-04-10T18:00:00",
+  "capacity": 100,
+  "ticketPrice": 50.0,
+  "organizerId": 1
+}
+
+

@@ -7,11 +7,13 @@ public record EventResponseDTO(
         String title,
         String description,
         String location,
+        String locationName,
+        double latitude,
+        double longitude,
         LocalDateTime startDate,
         LocalDateTime endDate,
         int capacity,
         Double ticketPrice,
         LocalDateTime createdAt,
         String organizerName
-) {
-}
+) {}

@@ -8,6 +8,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+
 @Configuration
 public class SecurityConfig {
 
@@ -16,8 +17,13 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth ->auth
-                        .requestMatchers(HttpMethod.GET,"/api/organizers").hasAnyRole("ORGANIZER","ATTENDEE","ADMIN")
-                        .requestMatchers(HttpMethod.POST,"/api/organizers").hasRole("ORGANIZER")
+                        .requestMatchers(
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
+                        .requestMatchers(HttpMethod.GET,"/api/events").hasAnyRole("ORGANIZER","ATTENDEE","ADMIN")
+                        .requestMatchers(HttpMethod.POST,"/api/events").hasRole("ORGANIZER")
                         .anyRequest().authenticated()
                 )
                 .httpBasic(httpBasic -> {});

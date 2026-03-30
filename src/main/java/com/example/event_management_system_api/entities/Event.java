@@ -1,7 +1,6 @@
 package com.example.event_management_system_api.entities;
 
 import jakarta.persistence.*;
-import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
@@ -9,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Getter
 @Setter
 public class Event {
 
@@ -29,6 +27,10 @@ public class Event {
 
     private Double ticketPrice;
 
+    private String locationName;
+    private Double latitude;
+    private Double longitude;
+
     private LocalDateTime createdAt;
 
     @ManyToOne
@@ -42,4 +44,63 @@ public class Event {
     private List<Ticket> tickets = new ArrayList<>();
 
 
+    public Long getId() {
+        return this.id;
+    }
+
+    public String getTitle() {
+        return this.title;
+    }
+
+    public String getDescription() {
+        return this.description;
+    }
+
+    public String getLocation() {
+        return this.location;
+    }
+
+    public LocalDateTime getStartDate() {
+        return this.startDate;
+    }
+
+    public LocalDateTime getEndDate() {
+        return this.endDate;
+    }
+
+    public int getCapacity() {
+        return this.capacity;
+    }
+
+    public Double getTicketPrice() {
+        return this.ticketPrice;
+    }
+
+    public String getLocationName() {
+        return this.locationName;
+    }
+
+    public Double getLatitude() {
+        return this.latitude;
+    }
+
+    public Double getLongitude() {
+        return this.longitude;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return this.createdAt;
+    }
+
+    public Organizer getOrganizer() {
+        return this.organizer;
+    }
+
+    public List<Attendee> getAttendees() {
+        return this.attendees;
+    }
+
+    public List<Ticket> getTickets() {
+        return this.tickets;
+    }
 }

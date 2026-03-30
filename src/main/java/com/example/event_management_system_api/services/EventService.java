@@ -2,6 +2,7 @@ package com.example.event_management_system_api.services;
 
 import com.example.event_management_system_api.DTOs.EventRequestDTO;
 import com.example.event_management_system_api.DTOs.EventResponseDTO;
+import com.example.event_management_system_api.DTOs.LocationResponseDTO;
 import com.example.event_management_system_api.entities.Event;
 import com.example.event_management_system_api.entities.Organizer;
 import com.example.event_management_system_api.exceptions.BadRequestException;
@@ -22,6 +23,7 @@ public class EventService {
 
     private final EventRepository eventRepository;
     private final OrganizerRepository organizerRepository;
+    private final LocationService locationService;
 
     // CREATE EVENT (Organizer only)
     public EventResponseDTO create(EventRequestDTO dto) {
@@ -34,6 +36,7 @@ public class EventService {
         Organizer organizer = organizerRepository.findById(dto.organizerId())
                 .orElseThrow(() -> new ResourceNotFoundException("Organizer not found"));
 
+        LocationResponseDTO location = locationService.getLocation(dto.location());
         Event event = new Event();
         event.setTitle(dto.title());
         event.setDescription(dto.description());
@@ -44,6 +47,9 @@ public class EventService {
         event.setTicketPrice(dto.ticketPrice());
         event.setCreatedAt(LocalDateTime.now());
         event.setOrganizer(organizer);
+        event.setLocationName(location.formatted());
+        event.setLatitude(location.lat());
+        event.setLongitude(location.lng());
 
         return mapToResponse(eventRepository.save(event));
     }
@@ -71,6 +77,9 @@ public class EventService {
                 event.getTitle(),
                 event.getDescription(),
                 event.getLocation(),
+                event.getLocationName(),
+                event.getLatitude(),
+                event.getLongitude(),
                 event.getStartDate(),
                 event.getEndDate(),
                 event.getCapacity(),
@@ -79,4 +88,4 @@ public class EventService {
                 event.getOrganizer().getName()
         );
     }
-}
+    }
